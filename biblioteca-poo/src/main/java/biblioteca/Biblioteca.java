@@ -96,13 +96,16 @@ public class Biblioteca {
         return usuario;
     }
 
-    /** Atualiza nome e tipo. Tipo 0 significa "manter o tipo atual". */
+    /** Atualiza só o nome, mantendo o tipo atual. */
+    public Usuario atualizarUsuario(String cpf, String novoNome) {
+        Usuario usuario = obterUsuario(cpf);
+        usuario.setNome(novoNome);
+        return usuario;
+    }
+
+    /** Atualiza nome e tipo (1 = Aluno, 2 = Professor, 3 = Comunidade). */
     public Usuario atualizarUsuario(String cpf, String novoNome, int novoTipo) {
         Usuario atual = obterUsuario(cpf);
-        if (novoTipo == 0) {
-            atual.setNome(novoNome);
-            return atual;
-        }
         Usuario novo = criarUsuario(novoTipo, novoNome, atual.getCpf());
         if (novo.getTipo().equals(atual.getTipo())) {
             atual.setNome(novoNome);

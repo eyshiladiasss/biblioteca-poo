@@ -219,12 +219,12 @@ public class Main {
         }
         mostrarTiposDeUsuario();
         String textoTipo = lerTexto("Novo tipo [" + usuario.getTipo() + "]: ");
-        int tipo = 0; // 0 = manter o tipo atual
-        if (!textoTipo.isEmpty()) {
-            tipo = converterParaInteiro(textoTipo);
+        Usuario atualizado;
+        if (textoTipo.isEmpty()) {
+            atualizado = biblioteca.atualizarUsuario(cpf, nome); // mantém o tipo
+        } else {
+            atualizado = biblioteca.atualizarUsuario(cpf, nome, converterParaInteiro(textoTipo));
         }
-
-        Usuario atualizado = biblioteca.atualizarUsuario(cpf, nome, tipo);
         System.out.println("Usuário atualizado com sucesso!");
         System.out.println(atualizado);
     }
